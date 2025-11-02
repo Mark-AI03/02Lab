@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+{% block header_title %}Sign In{% endblock %}
+{% block header_subtitle %}
+  <p class="page__subtitle">Access your dashboard to update and export your profile details in moments.</p>
+{% endblock %}
+
+{% block flashes %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="page__messages">
+        {% for category, message in messages %}
+          <div class="alert">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+{% endblock %}
+
+{% block content %}
+  <section class="card card--interactive">
+    <form method="POST" class="form js-validate" novalidate>
+      <div class="form__group">
+        <label for="username" class="form__label">Username</label>
+        <input
+          id="username"
+          type="text"
+          name="username"
+          class="form__field"
+          required
+          autocomplete="username"
+          data-validate
+          data-error="Please enter your username."
+        >
+      </div>
+
+      <div class="form__group">
+        <label for="login-password" class="form__label">Password</label>
+        <div class="form__field-wrapper">
+          <input
+            id="login-password"
+            type="password"
+            name="password"
+            class="form__field"
+            required
+            autocomplete="current-password"
+            data-validate
+            data-error="Please enter your password."
+          >
+          <button
+            type="button"
+            class="password-toggle"
+            data-toggle-password="#login-password"
+            aria-label="Toggle password visibility"
+            aria-pressed="false"
+          >
+            Show
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="button" data-loading-text="Signing you in…">
+        <span class="button__label">Login</span>
+      </button>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}App{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+  <div class="page">
+    <div class="page__background">
+      <div class="page__orb page__orb--one"></div>
+      <div class="page__orb page__orb--two"></div>
+    </div>
+    <header class="page__header">
+      <a class="page__brand" href="{{ url_for('register') }}">ProfileSphere</a>
+      {% set current_endpoint = request.endpoint %}
+      <nav class="page-nav">
+        <a class="page-nav__link {% if current_endpoint == 'register' %}is-active{% endif %}" href="{{ url_for('register') }}">Register</a>
+        <a class="page-nav__link {% if current_endpoint == 'login' %}is-active{% endif %}" href="{{ url_for('login') }}">Login</a>
+        <a class="page-nav__link {% if current_endpoint == 'dashboard' %}is-active{% endif %}" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a class="page-nav__link {% if current_endpoint == 'search' %}is-active{% endif %}" href="{{ url_for('search') }}">Search</a>
+        <a class="page-nav__link {% if current_endpoint == 'manage_users' %}is-active{% endif %}" href="{{ url_for('manage_users') }}">Manage Users</a>
+      </nav>
+    </header>
+    <section class="page__intro">
+      <h1 class="page__title">{% block header_title %}Welcome{% endblock %}</h1>
+      {% block header_subtitle %}{% endblock %}
+    </section>
+    <main class="page__content">
+      {% block flashes %}{% endblock %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

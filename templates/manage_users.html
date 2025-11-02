@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users{% endblock %}
+{% block header_title %}Manage Users{% endblock %}
+{% block header_subtitle %}
+  <p class="page__subtitle">Audit accounts, inspect details, and remove records when they are no longer needed.</p>
+{% endblock %}
+
+{% block flashes %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="page__messages">
+        {% for category, message in messages %}
+          <div class="alert">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+{% endblock %}
+
+{% block content %}
+  <section class="card card--interactive">
+    <div class="admin-actions">
+      <form method="POST" class="admin-actions__form js-validate" novalidate>
+        <input type="hidden" name="action" value="display">
+        <button type="submit" class="button admin-actions__button" data-loading-text="Loading users…">
+          <span class="button__label">Display Users</span>
+        </button>
+      </form>
+      <form method="POST" class="admin-actions__form js-validate" novalidate>
+        <input type="hidden" name="action" value="delete_all">
+        <button type="submit" class="button button--danger admin-actions__button" data-loading-text="Deleting…">
+          <span class="button__label">Delete All Users</span>
+        </button>
+      </form>
+    </div>
+
+    {% if showing_users %}
+      {% if users %}
+        <div class="data-grid__wrap">
+          <table class="data-grid" role="grid">
+            <thead>
+              <tr>
+                <th scope="col">User ID</th>
+                <th scope="col">Username</th>
+                <th scope="col">Profile</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for user in users %}
+                <tr>
+                  <td data-label="User ID">{{ user.id }}</td>
+                  <td data-label="Username">{{ user.username }}</td>
+                  <td data-label="Profile">
+                    {% if user.profile %}
+                      <span class="badge badge--success">Complete</span>
+                    {% else %}
+                      <span class="badge badge--muted">Pending</span>
+                    {% endif %}
+                  </td>
+                  <td data-label="Actions">
+                    <form method="POST" class="grid-action js-validate" novalidate>
+                      <input type="hidden" name="action" value="delete_user">
+                      <input type="hidden" name="user_id" value="{{ user.id }}">
+                      <button type="submit" class="button button--ghost" data-loading-text="Deleting…">
+                        <span class="button__label">Delete</span>
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <h2>No users found</h2>
+          <p>Once accounts are created, they will appear here for review and maintenance.</p>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="empty-state">
+        <h2>Database controls</h2>
+        <p>Use the action buttons above to display the current users or remove records you no longer need.</p>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

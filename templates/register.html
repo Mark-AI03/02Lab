@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+{% block header_title %}Create Account{% endblock %}
+{% block header_subtitle %}
+  <p class="page__subtitle">Join the workspace and generate polished profiles with just a few details.</p>
+{% endblock %}
+
+{% block content %}
+  <section class="card card--interactive">
+    <form method="POST" class="form js-validate" novalidate>
+      <div class="form__group">
+        <label for="register-username" class="form__label">Username</label>
+        <input
+          id="register-username"
+          type="text"
+          name="username"
+          class="form__field"
+          required
+          autocomplete="username"
+          placeholder="Choose a unique username"
+          data-validate
+          data-error="Please choose a username."
+        >
+      </div>
+
+      <div class="form__group">
+        <label for="register-password" class="form__label">Password</label>
+        <div class="form__field-wrapper">
+          <input
+            id="register-password"
+            type="password"
+            name="password"
+            class="form__field"
+            required
+            autocomplete="new-password"
+            placeholder="Create a strong password"
+            data-validate
+            data-error="Please create a password."
+          >
+          <button
+            type="button"
+            class="password-toggle"
+            data-toggle-password="#register-password"
+            aria-label="Toggle password visibility"
+            aria-pressed="false"
+          >
+            Show
+          </button>
+        </div>
+        <p class="form__hint">Use at least 8 characters with a mix of letters and numbers.</p>
+      </div>
+
+      <button type="submit" class="button" data-loading-text="Creating your account…">
+        <span class="button__label">Register</span>
+      </button>
+    </form>
+  </section>
+{% endblock %}
